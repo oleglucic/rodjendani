@@ -1,11 +1,13 @@
 # Supabase besplatni projekat se pauzira posle 7 dana bez aktivnosti.
-# Ovaj workflow dva puta nedeljno pozove bezopasnu funkciju ping(),
-# pa projekat ostaje budan. URL i ključ čita iz config.js (anon ključ je ionako javan).
+# Ovaj workflow svaki dan pozove bezopasnu funkciju ping() (ona pročita
+# tabelu, da se računa kao aktivnost), pa projekat ostaje budan.
+# Dva puta nedeljno nije bilo dovoljno: projekat je pauziran u decembru 2026.
+# URL i ključ čita iz config.js (anon ključ je ionako javan).
 name: Supabase keepalive
 
 on:
   schedule:
-    - cron: '17 7 * * 1,4'   # ponedeljak i četvrtak, 07:17 UTC
+    - cron: '17 7 * * *'     # svaki dan, 07:17 UTC
   workflow_dispatch:          # ručno pokretanje iz kartice Actions
 
 permissions:

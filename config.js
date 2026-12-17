@@ -8,7 +8,7 @@
 
 window.APP_CONFIG = Object.freeze({
   SUPABASE_URL: 'https://bqzhslnjkboolxdjonmq.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_80fHXbnl-mqRuHfH4WPMzQ_qEXWdhr9',
+  SUPABASE_ANON_KEY: 'sb_publishable_l0E0agsVJlizF1g2yjnrZw_SmUk8JkB',
 
   // Prikazuje se u zaglavlju (može i prazno).
   CLASS_NAME: 'III-1',

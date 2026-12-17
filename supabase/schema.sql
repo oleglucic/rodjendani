@@ -239,13 +239,15 @@ $$;
 --  JAVNE RPC FUNKCIJE (jedino što anon sme da poziva)
 -- ---------------------------------------------------------------------
 
--- Za keepalive (GitHub Actions). Ne dira nikakve podatke.
+-- Za keepalive (GitHub Actions). Pročita tabelu da bi Supabase to video kao
+-- pravu aktivnost baze (upit bez tabele nije sprečio pauziranje projekta).
+-- Vraća samo 'ok', nikakve podatke.
 create or replace function public.ping()
 returns text
-language sql stable
+language sql stable security definer
 set search_path = ''
 as $$
-  select 'ok'::text
+  select 'ok'::text from (select count(*) from public.students) s
 $$;
 
 -- Prijava PIN-om odeljenja -> vraća sesijski token (12 h).
